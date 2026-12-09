@@ -19,6 +19,7 @@ import com.pspdfkit.cordova.action.DismissAction;
 import com.pspdfkit.cordova.action.LicenseKeyAction;
 import com.pspdfkit.cordova.action.annotation.AddAnnotationAction;
 import com.pspdfkit.cordova.action.annotation.ApplyInstantJsonAction;
+import com.pspdfkit.cordova.action.annotation.FlattenInkToFileAction;
 import com.pspdfkit.cordova.action.annotation.GetAllUnsavedAnnotationsAction;
 import com.pspdfkit.cordova.action.annotation.GetAnnotationsAction;
 import com.pspdfkit.cordova.action.annotation.GetHasDirtyAnnotationsAction;
@@ -81,6 +82,7 @@ public class PSPDFKitPlugin extends CordovaPlugin {
             new ImportXfdfAction("importXFDF", this),
             new ExportXfdfAction("exportXFDF", this),
             new ProcessAnnotationsAction("processAnnotations", this),
+            new FlattenInkToFileAction("flattenInkToFile", this),
             new GetFormFieldValueAction("getFormFieldValue", this),
             new SetFormFieldValueAction("setFormFieldValue", this),
             new ClearCacheAction("clearCache", this),
