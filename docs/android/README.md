@@ -179,6 +179,25 @@ Below is a screenshot of how the project structure should look like if it's a wo
 
 You can find the API documentation in [PSPDFKit.js](../../www/PSPDFKit.js).
 
+### Flattening the ink of a file into a copy
+
+`flattenInkToFile` writes a copy of a PDF file whose ink annotations (drawings, handwritten signatures) are flattened
+into the page, for viewers that do not draw ink annotations, such as the ones built on Android's PDF renderer. It works
+on a file without presenting it, never writes the source file, and leaves the other annotations as they are. Android
+only, and not exposed in `PSPDFKit.js`: call it through `cordova.exec`. The output's folder must exist.
+
+```js
+cordova.exec(
+  (result) => console.log(result.flattened), // false: the file has no ink annotation, nothing was written
+  (error) => console.log(error),
+  "PSPDFKitPlugin",
+  "flattenInkToFile",
+  ["file:///data/user/0/<app>/files/source.pdf", "file:///data/user/0/<app>/cache/copy.pdf"]
+);
+```
+
+Flattening one annotation type needs the document editing feature of the license.
+
 ## Troubleshooting
 
 ### Setting the license key / PSPDFKit runs in trial mode
