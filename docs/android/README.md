@@ -184,7 +184,8 @@ You can find the API documentation in [PSPDFKit.js](../../www/PSPDFKit.js).
 `flattenInkToFile` writes a copy of a PDF file whose ink annotations (drawings, handwritten signatures) are flattened
 into the page, for viewers that do not draw ink annotations, such as the ones built on Android's PDF renderer. It works
 on a file without presenting it, never writes the source file, and leaves the other annotations as they are. Android
-only, and not exposed in `PSPDFKit.js`: call it through `cordova.exec`. The output's folder must exist.
+only, and not exposed in `PSPDFKit.js`: call it through `cordova.exec`. On iOS the call never answers, so check the
+platform before calling. The output's folder must exist; an existing output is replaced.
 
 ```js
 cordova.exec(
@@ -196,7 +197,11 @@ cordova.exec(
 );
 ```
 
-Flattening one annotation type needs the document editing feature of the license.
+When the file has no ink annotation, an existing output file is left as it is: its presence does not mean the call
+wrote it.
+
+It needs the PDF creation feature of the license, and, per Nutrient's reference, document editing to flatten one
+annotation type.
 
 ## Troubleshooting
 
